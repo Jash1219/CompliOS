@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compliance OS - Manage and review product compliance projects.">
+  <title>Projects | Compliance OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-screen flex flex-col overflow-hidden bg-[#F9FAFB]">
+
+  <!-- Navigation -->
+  <nav class="h-14 bg-white border-b border-gray-200 flex items-center px-6 justify-between shrink-0 z-50">
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-xs">C</div>
+      <span class="font-bold text-sm tracking-wide">Compliance OS</span>
+    </div>
+    <div class="flex gap-1">
+      <a href="index.html" class="px-4 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors">Home</a>
+      <a href="features.html" class="px-4 py-1.5 rounded-md text-sm font-semibold bg-blue-50 text-blue-600">Projects</a>
+      <a href="workflow.html" class="px-4 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors">Workflow</a>
+      <a href="review.html" class="px-4 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors">Review</a>
+      <a href="sku.html" class="px-4 py-1.5 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors">Workspace</a>
+    </div>
+  </nav>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-[260px] bg-white border-r border-gray-200 flex flex-col shrink-0 z-20">
+      <div class="px-8 pt-8 pb-10">
+        <h2 class="font-bold text-[17px] text-gray-900 mb-1 leading-tight">Projects</h2>
+        <p class="text-[12px] text-gray-500 font-medium">SKU Inventory</p>
+      </div>
+
+      <nav class="flex flex-col flex-1">
+        <a href="features.html" class="flex items-center gap-3 px-8 py-3 text-[14px] font-semibold text-blue-600 bg-blue-50 border-l-3 border-blue-600">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1H8a3 3 0 00-3 3v1.5a1.5 1.5 0 01-3 0V6z" clip-rule="evenodd"/><path d="M6 12a2 2 0 012-2h8a2 2 0 012 2v2a2 2 0 01-2 2H2h2a2 2 0 002-2v-2z"/></svg> Projects
+        </a>
+        <a href="review.html" class="flex items-center gap-3 px-8 py-3 text-[14px] font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition-colors">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> Review Queue
+        </a>
+        <a href="workflow.html" class="flex items-center gap-3 px-8 py-3 text-[14px] font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition-colors">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg> Workflow
+        </a>
+      </nav>
+
+      <div class="p-6">
+        <button id="newAuditSidebarBtn" class="w-full py-3 bg-[#175CD3] hover:bg-blue-700 text-white font-semibold rounded-lg text-[14px] flex items-center justify-center gap-2 transition-colors shadow-md btn-interactive">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          New Audit
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-white flex flex-col relative">
+      <!-- Header -->
+      <header class="h-16 px-8 flex items-center justify-between shrink-0 bg-[#F9FAFB] border-b border-gray-100 z-10">
+        <div class="text-[13px] font-medium text-gray-500 flex items-center gap-2">
+          <a href="features.html" class="hover:text-gray-900 transition-colors">Projects</a>
+          <span class="text-gray-300">›</span>
+          <span class="text-gray-900 font-bold">SKU Inventory</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3 top-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="searchInput" placeholder="Search..." class="pl-9 pr-4 py-2 bg-gray-100/80 border-none rounded-full text-[13px] focus:ring-2 focus:ring-blue-500 outline-none w-64 text-gray-600">
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <!-- Project List -->
+        <div class="flex-1 p-8 overflow-y-auto">
+          <div class="flex justify-between items-start mb-8">
+            <div>
+              <h1 class="text-3xl font-bold text-gray-900 mb-2">SKU Management</h1>
+              <p class="text-gray-500">Review and validate product compliance across your catalog.</p>
+            </div>
+            <button id="addSkuBtn" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-sm flex items-center gap-2 shadow-md btn-interactive">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Add New SKU
+            </button>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex gap-4 mb-6">
+            <div class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 flex items-center gap-3">
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Status</span>
+              <select id="statusFilter" class="bg-transparent text-sm font-semibold text-gray-900 outline-none pr-4 appearance-none cursor-pointer">
+                <option value="all">All Statuses</option>
+                <option value="approved">Approved</option>
+                <option value="review">Review Required</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+            <div class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 flex items-center gap-3">
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Score Range</span>
+              <select class="bg-transparent text-sm font-semibold text-gray-900 outline-none pr-4 appearance-none cursor-pointer">
+                <option>80% - 100%</option>
+                <option>60% - 79%</option>
+                <option>Below 60%</option>
+              </select>
+            </div>
+          </div>
+
+            <!-- Table -->
+            <div class="w-full">
+              <div class="grid grid-cols-12 gap-4 pb-4 border-b border-gray-200 text-[10px] font-bold text-gray-400 uppercase tracking-wider px-4">
+                <div class="col-span-4">Product Name</div>
+                <div class="col-span-3 text-center">Category</div>
+                <div class="col-span-2 text-center">Compliance Score</div>
+                <div class="col-span-3 text-right">Status</div>
+              </div>
+
+              <div class="flex flex-col gap-2 mt-2" id="skuList">
+                <!-- Approved SKU -->
+                <div class="grid grid-cols-12 gap-4 items-center py-4 px-4 bg-blue-50/60 rounded-xl border border-blue-100 hover:bg-blue-50 transition-colors cursor-pointer" data-status="approved" data-name="Organic Almond Milk V2" data-product-id="organic-almond-milk-v2">
+                  <div class="col-span-4 flex items-center gap-4">
+                    <div style="width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #f3f4f6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect fill='%23e0e7ff' width='56' height='56'/%3E%3Ctext x='28' y='31' font-family='system-ui,sans-serif' font-size='10' font-weight='bold' fill='%234f46e5' text-anchor='middle' dominant-baseline='middle'%3EMILK%3C/text%3E%3C/svg%3E" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-900 text-sm">Organic Almond Milk V2</p>
+                      <p class="text-xs text-gray-500 font-medium">SKU-ALM-2024-01</p>
+                    </div>
+                  </div>
+                  <div class="col-span-3 text-center">
+                    <span class="tag tag-indigo">Beverages</span>
+                  </div>
+                  <div class="col-span-2 flex items-center justify-center gap-2">
+                    <span class="score-badge high">98</span>
+                    <span class="text-xs font-bold text-green-600">Verified</span>
+                  </div>
+                  <div class="col-span-3 text-right">
+                    <span class="status-indicator status-approved">APPROVED</span>
+                  </div>
+                </div>
+
+                <!-- Review Required SKU -->
+                <div class="grid grid-cols-12 gap-4 items-center py-4 px-4 bg-white rounded-xl border border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer" data-status="review" data-name="Himalayan Sea Salt Chips" data-product-id="himalayan-sea-salt-chips">
+                  <div class="col-span-4 flex items-center gap-4">
+                    <div style="width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #f3f4f6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect fill='%23fef3c7' width='56' height='56'/%3E%3Ctext x='28' y='31' font-family='system-ui,sans-serif' font-size='10' font-weight='bold' fill='%2392400e' text-anchor='middle' dominant-baseline='middle'%3ECHIPS%3C/text%3E%3C/svg%3E" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-900 text-sm">Himalayan Sea Salt Chips</p>
+                      <p class="text-xs text-gray-500 font-medium">SKU-CHP-042</p>
+                    </div>
+                  </div>
+                  <div class="col-span-3 text-center">
+                    <span class="tag tag-orange">Snacks</span>
+                  </div>
+                  <div class="col-span-2 flex items-center justify-center gap-2">
+                    <span class="score-badge low">45</span>
+                    <span class="text-xs font-bold text-red-600">Critical</span>
+                  </div>
+                  <div class="col-span-3 text-right">
+                    <span class="status-indicator status-flagged">REVIEW REQUIRED</span>
+                  </div>
+                </div>
+
+                <!-- Draft SKU -->
+                <div class="grid grid-cols-12 gap-4 items-center py-4 px-4 bg-white rounded-xl border border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer" data-status="draft" data-name="Probiotic Greek Yogurt" data-product-id="probiotic-greek-yogurt">
+                  <div class="col-span-4 flex items-center gap-4">
+                    <div style="width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #f3f4f6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect fill='%23fce7f3' width='56' height='56'/%3E%3Ctext x='28' y='31' font-family='system-ui,sans-serif' font-size='10' font-weight='bold' fill='%23be185d' text-anchor='middle' dominant-baseline='middle'%3EYOGURT%3C/text%3E%3C/svg%3E" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-900 text-sm">Probiotic Greek Yogurt</p>
+                      <p class="text-xs text-gray-500 font-medium">SKU-DY-9021</p>
+                    </div>
+                  </div>
+                  <div class="col-span-3 text-center">
+                    <span class="tag tag-gray">Dairy</span>
+                  </div>
+                  <div class="col-span-2 flex items-center justify-center gap-2">
+                    <span class="score-badge neutral">—</span>
+                    <span class="text-xs font-medium text-gray-400">No Data</span>
+                  </div>
+                  <div class="col-span-3 text-right">
+                    <span class="status-indicator status-draft">DRAFT</span>
+                  </div>
+                </div>
+
+              <!-- Empty State (hidden by default) -->
+              <div id="emptyState" class="empty-state hidden">
+                <div class="empty-state-icon">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <p class="empty-state-title">No SKUs Found</p>
+                <p class="empty-state-text">No products match your current filters. Try adjusting your search criteria or add a new SKU.</p>
+                <button id="emptyStateAddBtn" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg text-sm hover:bg-blue-700 transition-colors">
+                  Add New SKU
+                </button>
+              </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-between mt-6 text-sm text-gray-500">
+              <span id="showingCount">Showing 3 of 452 SKUs</span>
+              <div class="flex items-center gap-1">
+                <button class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors font-medium cursor-not-allowed opacity-50">Prev</button>
+                <button class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold border border-blue-600">1</button>
+                <button class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors font-medium">2</button>
+                <button class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors font-medium">3</button>
+                <button class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors font-medium">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="w-[340px] bg-white border-l border-gray-200 overflow-y-auto flex flex-col shadow-[-4px_0_24px_rgba(0,0,0,0.02)] z-10 shrink-0">
+          <div class="p-6 border-b border-gray-100">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Detail View</p>
+            <h2 class="text-xl font-black text-gray-900 mb-1" id="detailName">Organic Almond Milk V2</h2>
+            <div class="flex items-center gap-1.5 text-[10px] font-black text-blue-600 uppercase tracking-wider">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span id="detailStatus">Verified Compliant</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col gap-7">
+            <!-- SKU Core Data -->
+            <div>
+              <h3 class="text-xs font-bold text-gray-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                SKU Core Data
+              </h3>
+              <div class="flex flex-col gap-3">
+                <div class="bg-gray-50 rounded-lg p-3 border border-gray-100">
+                  <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Barcode (GTIN)</p>
+                  <p class="text-sm font-bold text-gray-900 tracking-widest font-mono">0 123456 789012 8</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-3 border border-gray-100">
+                  <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Manufacturer</p>
+                  <p class="text-sm font-semibold text-gray-900">PureEarth Organics Ltd.</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-3 border border-gray-100">
+                  <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Packaging Type</p>
+                  <p class="text-sm font-semibold text-gray-900">Recyclable Tetra Pak (1L)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Audit History -->
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                  <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  Audit History
+                </h3>
+                  <a href="sku.html?product=SKU-ALM-2024-01&name=Organic%20Almond%20Milk%20V2&tab=history" class="text-xs font-semibold text-blue-600 hover:underline">View All</a>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-[11px] font-black">98</div>
+                    <span class="text-sm text-gray-700 font-medium">Oct 24, 2023</span>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-[11px] font-black">96</div>
+                    <span class="text-sm text-gray-700 font-medium">Aug 12, 2023</span>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <div class="flex items-center justify-between py-2.5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 text-[11px] font-black">82</div>
+                    <span class="text-sm text-gray-700 font-medium">May 03, 2023</span>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <a href="sku.html?product=SKU-ALM-2024-01&name=Organic%20Almond%20Milk%20V2" id="viewReportLink" class="w-full py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold rounded-lg text-sm flex items-center justify-center transition-colors">
+              View Full Compliance Report →
+            </a>
+
+            <button id="exportBtn" class="w-full py-3 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg text-sm flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Export Compliance Pack
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add SKU Modal -->
+  <div id="addSkuModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New SKU</h3>
+        <button class="modal-close" id="closeSkuModal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Product Name <span class="text-red-500">*</span></label>
+          <input type="text" class="form-input" id="newSkuName" placeholder="e.g., Coconut Water Original">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category <span class="text-red-500">*</span></label>
+          <select class="form-select" id="newSkuCategory">
+            <option value="">Select category</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Dairy">Dairy & Alternatives</option>
+            <option value="Snacks">Snacks & Confectionery</option>
+            <option value="Bakery">Bakery & Cereals</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Manufacturer</label>
+          <input type="text" class="form-input" id="newSkuManufacturer" placeholder="Brand or company name">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors" id="cancelSkuModal">Cancel</button>
+        <button class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors" id="createSku">Create SKU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner loading-spinner-dark" style="width: 40px; height: 40px; border-width: 3px;"></div>
+    <p class="loading-text" id="loadingText">Processing...</p>
+    <p class="loading-subtext" id="loadingSubtext">Please wait.</p>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // Global error handler
+    window.onerror = function(message, source, lineno, colno, error) {
+      console.log('[JS Error]', message, 'at line', lineno);
+      return true;
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var addSkuModal = document.getElementById('addSkuModal');
+      var addSkuBtn = document.getElementById('addSkuBtn');
+      var emptyStateAddBtn = document.getElementById('emptyStateAddBtn');
+      var newAuditSidebarBtn = document.getElementById('newAuditSidebarBtn');
+      var closeSkuModal = document.getElementById('closeSkuModal');
+      var cancelSkuModal = document.getElementById('cancelSkuModal');
+      var createSku = document.getElementById('createSku');
+      var exportBtn = document.getElementById('exportBtn');
+      var searchInput = document.getElementById('searchInput');
+      var statusFilter = document.getElementById('statusFilter');
+      var skuList = document.getElementById('skuList');
+      var emptyState = document.getElementById('emptyState');
+      var loadingOverlay = document.getElementById('loadingOverlay');
+      var toastContainer = document.getElementById('toastContainer');
+
+      function showLoading(text, subtext) {
+        var lt = document.getElementById('loadingText');
+        var ls = document.getElementById('loadingSubtext');
+        if (lt) lt.textContent = text;
+        if (ls) ls.textContent = subtext;
+        if (loadingOverlay) loadingOverlay.classList.add('active');
+      }
+
+      function hideLoading() {
+        if (loadingOverlay) loadingOverlay.classList.remove('active');
+      }
+
+      function showToast(type, title, message) {
+        var toast = document.createElement('div');
+        toast.className = 'toast ' + type;
+        var icons = {
+          success: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>',
+          error: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>',
+          warning: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>',
+          info: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+        };
+        toast.innerHTML = '<div class="toast-icon">' + (icons[type] || icons.info) + '</div><div class="toast-content"><p class="toast-title">' + title + '</p><p class="toast-message">' + message + '</p></div>';
+        if (toastContainer) toastContainer.appendChild(toast);
+        setTimeout(function() { toast.classList.add('hiding'); setTimeout(function() { if (toast.parentNode) toast.remove(); }, 300); }, 4000);
+      }
+
+      // Modal handlers
+      if (addSkuBtn) addSkuBtn.addEventListener('click', function() { 
+        console.log('Add New SKU clicked');
+        window.location.href = 'new-audit.html';
+      });
+      if (emptyStateAddBtn) emptyStateAddBtn.addEventListener('click', function() { if (addSkuModal) addSkuModal.classList.add('active'); });
+      if (newAuditSidebarBtn) newAuditSidebarBtn.addEventListener('click', function() { window.location.href = 'new-audit.html'; });
+      if (closeSkuModal) closeSkuModal.addEventListener('click', function() { if (addSkuModal) addSkuModal.classList.remove('active'); });
+      if (cancelSkuModal) cancelSkuModal.addEventListener('click', function() { if (addSkuModal) addSkuModal.classList.remove('active'); });
+      if (addSkuModal) addSkuModal.addEventListener('click', function(e) { if (e.target === addSkuModal) addSkuModal.classList.remove('active'); });
+
+      if (createSku) {
+        createSku.addEventListener('click', function() {
+          var nameInput = document.getElementById('newSkuName');
+          var categoryInput = document.getElementById('newSkuCategory');
+          var name = nameInput ? nameInput.value.trim() : '';
+          var category = categoryInput ? categoryInput.value : '';
+          
+          if (!name) {
+            showToast('error', 'Name Required', 'Please enter a product name.');
+            return;
+          }
+          if (!category) {
+            showToast('error', 'Category Required', 'Please select a category.');
+            return;
+          }
+          
+          if (addSkuModal) addSkuModal.classList.remove('active');
+          showLoading('Creating SKU...', 'Adding new product to the ledger.');
+          
+          setTimeout(function() {
+            hideLoading();
+            if (nameInput) nameInput.value = '';
+            if (categoryInput) categoryInput.value = '';
+            var mfrInput = document.getElementById('newSkuManufacturer');
+            if (mfrInput) mfrInput.value = '';
+            showToast('success', 'SKU Created', '"' + name + '" has been added to your inventory.');
+          }, 1500);
+        });
+      }
+
+      // Export
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function() {
+          exportBtn.disabled = true;
+          showLoading('Exporting...', 'Preparing compliance documentation.');
+          setTimeout(function() {
+            hideLoading();
+            exportBtn.disabled = false;
+            showToast('success', 'Export Complete', 'Compliance pack has been downloaded.');
+          }, 2000);
+        });
+      }
+
+      // Search and filter
+      function filterSkus() {
+        var search = searchInput ? searchInput.value.toLowerCase() : '';
+        var status = statusFilter ? statusFilter.value : 'all';
+        var items = skuList ? skuList.querySelectorAll('[data-status]') : [];
+        var visibleCount = 0;
+        
+        items.forEach(function(item) {
+          var name = item.dataset.name ? item.dataset.name.toLowerCase() : '';
+          var itemStatus = item.dataset.status;
+          var matchesSearch = name.includes(search);
+          var matchesStatus = status === 'all' || itemStatus === status;
+          
+          if (matchesSearch && matchesStatus) {
+            item.style.display = '';
+            visibleCount++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        
+        if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+        var countEl = document.getElementById('showingCount');
+        if (countEl) countEl.textContent = 'Showing ' + visibleCount + ' of 452 SKUs';
+      }
+
+      if (searchInput) searchInput.addEventListener('input', filterSkus);
+      if (statusFilter) statusFilter.addEventListener('change', filterSkus);
+
+      // SKU row click - pass product data via URL
+      if (skuList) {
+        skuList.addEventListener('click', function(e) {
+          var row = e.target.closest('[data-product-id]');
+          if (row) {
+            var productName = row.dataset.name || '';
+            var productId = row.dataset.productId || '';
+            window.location.href = 'sku.html?product=' + productId + '&name=' + encodeURIComponent(productName);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
